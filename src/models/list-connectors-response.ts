@@ -1,0 +1,20 @@
+import * as s from "../core/validation/index.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
+import { connectorSchema, type Connector } from "./connector.js";
+
+export type ListConnectorsResponse = {
+  /** List connectors response items. */
+  items?: Connector[];
+  /** List connectors response next token. */
+  nextToken?: string;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
+};
+
+export const listConnectorsResponseSchema: Schema<ListConnectorsResponse> = s.object<ListConnectorsResponse>(
+  {
+    items: s.optional(s.array(s.lazy(() => connectorSchema))),
+    nextToken: s.optional(s.string()),
+  },
+  { additionalProperties: s.json() },
+);
